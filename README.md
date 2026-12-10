@@ -4,13 +4,11 @@ tsdown preset for CloverNT JavaScript plugins. `defineConfig` expands plugin met
 
 ## Install
 
-The package is not published; install it from the local checkout:
-
 ```bash
-pnpm add -D @clovernt/tsdown
+pnpm add -D @clovernt/tsdown tsdown
 ```
 
-The package ships TypeScript sources and is loaded through Node's native type stripping, so Node `^22.18 || ^24.11 || >=26` is required (the same range tsdown needs). Relative imports inside the package always carry the `.ts` extension.
+`tsdown` is a peer dependency and must be installed by the plugin project. Node `^22.18 || ^24.11 || >=26` is required (the same range tsdown needs). The published package contains the bundled ESM build and its type declarations under `dist/`.
 
 ## Usage
 
@@ -115,6 +113,9 @@ export PATH="$HOME/.local/share/pnpm/bin:$PATH"
 pnpm install
 pnpm typecheck
 pnpm lint
+pnpm build
 ```
+
+`pnpm build` bundles `src/index.ts` into `dist/index.js` and `dist/index.d.ts`; `prepack` runs it automatically before publishing.
 
 All log lines are prefixed with `[CloverNT]`. Sources live in `src/`: `config.ts` expands the entries and generates the manifest, `manifest.ts` validates and writes it, `reload.ts` calls `plugins.reload`, `logger.ts` writes output.

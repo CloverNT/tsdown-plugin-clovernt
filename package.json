@@ -3,17 +3,27 @@
     "type": "module",
     "version": "0.1.0",
     "description": "tsdown preset for CloverNT JavaScript plugins",
-    "exports": {
-        ".": "./src/index.ts"
+    "license": "GPL-3.0-only",
+    "repository": {
+        "type": "git",
+        "url": "git+ssh://git@github.com/Nixie24/tsdown-plugin-clovernt.git"
     },
-    "types": "./src/index.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "types": "./dist/index.d.ts",
     "files": [
-        "src"
+        "dist"
     ],
     "engines": {
         "node": "^22.18 || ^24.11 || >=26"
     },
     "scripts": {
+        "build": "tsdown",
+        "prepack": "pnpm build",
         "typecheck": "tsc --noEmit",
         "lint": "eslint ."
     },
