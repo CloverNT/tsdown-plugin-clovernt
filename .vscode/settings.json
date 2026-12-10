@@ -1,0 +1,22 @@
+{
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit",
+        "source.organizeImports": "never"
+    },
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+    "editor.formatOnSave": false,
+    "eslint.format.enable": true,
+    "eslint.nodePath": "node_modules",
+    "eslint.options": {
+        "overrideConfigFile": "eslint.config.ts"
+    },
+    "eslint.validate": [
+        "javascript",
+        "typescript",
+        "json",
+        "jsonc",
+        "markdown",
+        "yaml"
+    ],
+    "js/ts.tsdk.path": "node_modules/typescript/lib"
+}
