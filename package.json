@@ -8,6 +8,9 @@
         "type": "git",
         "url": "git+ssh://git@github.com/Nixie24/tsdown-plugin-clovernt.git"
     },
+    "publishConfig": {
+        "access": "public"
+    },
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
