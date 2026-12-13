@@ -71,6 +71,9 @@ export interface CloverntTsdownOptions {
      * Remote debug connection used in watch mode. After each rebuild the preset calls
      * `plugins.reload`, so CloverNT reloads the plugin without a manual step.
      * Hot reload is skipped when `token` is omitted.
+     *
+     * `CLOVERNT_DEBUG_URL` and `CLOVERNT_DEBUG_TOKEN` override `url` and `token`, so the
+     * token can be kept out of `tsdown.config.ts`.
      */
     remoteDebug?: RemoteDebugOptions;
     /**

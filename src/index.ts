@@ -5,3 +5,4 @@ export { createLogger, logger } from "./logger.ts";
 export type { ManifestModuleFormat, PluginManifest } from "./manifest.ts";
 export { RESERVED_MANIFEST_KEYS } from "./manifest.ts";
 export type { RemoteDebugOptions } from "./reload.ts";
+export { resolveRemoteDebug } from "./reload.ts";

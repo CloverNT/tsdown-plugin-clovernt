@@ -1,7 +1,7 @@
 {
     "name": "@clovernt/tsdown",
     "type": "module",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "tsdown preset for CloverNT JavaScript plugins",
     "license": "GPL-3.0-only",
     "repository": {

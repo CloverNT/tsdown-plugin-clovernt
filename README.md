@@ -50,7 +50,7 @@ interface CloverntTsdownOptions {
     renderer?: string | false | { source: string; output?: string };
     /** Parent of the `outDir/<name>` output directory. `DIST_DIR` overrides it. @default "<cwd>/dist" */
     outDir?: string;
-    /** watch-mode hot reload; disabled without `token` */
+    /** watch-mode hot reload; disabled without `token`. `CLOVERNT_DEBUG_URL` / `CLOVERNT_DEBUG_TOKEN` override the fields */
     remoteDebug?: {
         /** @default "ws://127.0.0.1:19850" */
         url?: string;
@@ -86,21 +86,18 @@ interface CloverntTsdownOptions {
 
 `tsdown -w` rebuilds only the edited entry. After each successful rebuild the preset connects to CloverNT's remote debug WebSocket and calls the JSON-RPC method `plugins.reload` with `{ "name": "<name>" }`:
 
-- The endpoint and token come from `remoteDebug`, copied from CloverNT → 开发者选项 → 远程调试 (stored in `remote-debug.json`). `url` defaults to `ws://127.0.0.1:19850`, and the token is passed as `?token=`, which the service accepts for CLI clients
+- The endpoint and token come from `remoteDebug`, copied from CloverNT → 开发者选项 → 远程调试 (stored in `remote-debug.json`). `CLOVERNT_DEBUG_URL` and `CLOVERNT_DEBUG_TOKEN` override them. `url` defaults to `ws://127.0.0.1:19850`, and the token is passed as `?token=`, which the service accepts for CLI clients
 - Debounced to 100 ms, so an edit that rebuilds several entries sends one request; the initial build sends nothing
 - Without a token, `[CloverNT] Hot reload is unavailable ...` is printed once and the plugin must be reloaded by hand
 - Connection failures, a missing response after 5 s and rejected reloads are logged as warnings; they never interrupt the watcher
 
-Keep the token out of version control; read it from the environment instead:
+Keep the token out of version control. `CLOVERNT_DEBUG_TOKEN` and `CLOVERNT_DEBUG_URL` override `remoteDebug.token` and `remoteDebug.url`, so the same config works locally and in CI without a `process.env` read:
 
-```ts
-export default defineConfig({
-    name: "MyPlugin",
-    remoteDebug: {
-        token: process.env.CLOVERNT_DEBUG_TOKEN,
-    },
-});
+```bash
+CLOVERNT_DEBUG_TOKEN=<token> pnpm dev
 ```
+
+An empty variable counts as unset, so `CLOVERNT_DEBUG_TOKEN=` falls back to the configured token. Reading `process.env` inside `tsdown.config.ts` still works, but the preset applies the override after your config is evaluated, so the environment value wins either way.
 
 ## Manifest
 
